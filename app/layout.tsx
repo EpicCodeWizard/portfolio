@@ -12,8 +12,7 @@ const geist = Geist({
 export const metadata: Metadata = {
   title: "Sarvesh Madullapalli - Software Engineer",
   description:
-    "Software engineer building full-stack web, mobile, and ML-driven products. Incoming UCLA Computer Science Engineering.",
-  generator: "v0.app",
+    "Software engineer working on AI agent evaluation, low-latency Rust systems, and ML research. Studying Computer Science and Engineering and Physics at UCLA.",
 }
 
 export default function RootLayout({

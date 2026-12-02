@@ -22,7 +22,7 @@ export default function Home() {
           }
         })
       },
-      { threshold: 0.3, rootMargin: "0px 0px -20% 0px" },
+      { threshold: 0.05, rootMargin: "0px 0px -20% 0px" },
     )
 
     sectionsRef.current.forEach((section) => {
@@ -40,7 +40,7 @@ export default function Home() {
     <div className="min-h-screen bg-background text-foreground relative">
       <nav className="fixed left-8 top-1/2 -translate-y-1/2 z-10 hidden lg:block">
         <div className="flex flex-col gap-4">
-          {["intro", "work", "projects", "connect"].map((section) => (
+          {["intro", "work", "research", "projects", "awards", "connect"].map((section) => (
             <button
               key={section}
               onClick={() => document.getElementById(section)?.scrollIntoView({ behavior: "smooth" })}
@@ -56,7 +56,9 @@ export default function Home() {
       <main className="max-w-4xl mx-auto px-6 sm:px-8 lg:px-16">
         <header
           id="intro"
-          ref={(el) => (sectionsRef.current[0] = el)}
+          ref={(el) => {
+            sectionsRef.current[0] = el
+          }}
           className="min-h-screen flex items-center opacity-0"
         >
           <div className="grid lg:grid-cols-5 gap-12 sm:gap-16 w-full">
@@ -72,18 +74,17 @@ export default function Home() {
 
               <div className="space-y-6 max-w-md">
                 <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed">
-                  Software Engineer building
-                  <span className="text-foreground"> full-stack</span>,<span className="text-foreground"> mobile</span>,
-                  and<span className="text-foreground"> ML-driven</span> products, from React Native apps to RAG systems
-                  and computer-vision pipelines. Most at home shipping fast at
-                  <span className="text-foreground"> startups</span> and building
-                  <span className="text-foreground"> robots</span>.
+                  Software engineer working on
+                  <span className="text-foreground"> AI agent evaluation</span>,
+                  <span className="text-foreground"> low-latency Rust</span> systems, and
+                  <span className="text-foreground"> ML research</span>. CS and Physics at
+                  <span className="text-foreground"> UCLA</span>.
                 </p>
 
                 <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 text-sm text-muted-foreground">
                   <div className="flex items-center gap-2">
                     <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-                    Open to internships
+                    Open to Summer 2027 internships
                   </div>
                   <div>Bay Area, CA</div>
                 </div>
@@ -94,16 +95,25 @@ export default function Home() {
               <div className="space-y-4">
                 <div className="text-sm text-muted-foreground font-mono">CURRENTLY</div>
                 <div className="space-y-2">
-                  <div className="text-foreground">Software Engineering Fellow</div>
-                  <div className="text-muted-foreground">@ Santa Clara Schools Foundation</div>
-                  <div className="text-xs text-muted-foreground">2024 — Present · UCLA CSE '28</div>
+                  <div className="text-foreground">Founding AI Engineer</div>
+                  <div className="text-muted-foreground">@ CorePillar (VC-backed, stealth)</div>
+                  <div className="text-xs text-muted-foreground">Jun 2026 – Present · San Francisco, CA</div>
+                </div>
+              </div>
+
+              <div className="space-y-4">
+                <div className="text-sm text-muted-foreground font-mono">EDUCATION</div>
+                <div className="space-y-2">
+                  <div className="text-foreground">UCLA</div>
+                  <div className="text-muted-foreground">B.S. Computer Science and Engineering & Physics</div>
+                  <div className="text-xs text-muted-foreground">Junior · Expected June 2028</div>
                 </div>
               </div>
 
               <div className="space-y-4">
                 <div className="text-sm text-muted-foreground font-mono">FOCUS</div>
                 <div className="flex flex-wrap gap-2">
-                  {["Python", "TypeScript", "React Native", "Next.js", "PyTorch"].map((skill) => (
+                  {["Python", "Rust", "TypeScript", "C++", "PyTorch", "React"].map((skill) => (
                     <span
                       key={skill}
                       className="px-3 py-1 text-xs border border-border rounded-full hover:border-muted-foreground/50 transition-colors duration-300"
@@ -113,69 +123,79 @@ export default function Home() {
                   ))}
                 </div>
               </div>
+
+              <div className="space-y-4">
+                <div className="text-sm text-muted-foreground font-mono">LANGUAGES</div>
+                <div className="text-sm text-muted-foreground leading-relaxed">
+                  <span className="text-foreground">English</span> and <span className="text-foreground">Telugu</span>{" "}
+                  (native) · <span className="text-foreground">Spanish</span> (professional working)
+                </div>
+              </div>
             </div>
           </div>
         </header>
 
         <section
           id="work"
-          ref={(el) => (sectionsRef.current[1] = el)}
+          ref={(el) => {
+            sectionsRef.current[1] = el
+          }}
           className="min-h-screen py-20 sm:py-32 opacity-0"
         >
           <div className="space-y-12 sm:space-y-16">
             <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
               <h2 className="text-3xl sm:text-4xl font-light">Selected Work</h2>
-              <div className="text-sm text-muted-foreground font-mono">2022 — 2026</div>
+              <div className="text-sm text-muted-foreground font-mono">2022 – 2026</div>
             </div>
 
             <div className="space-y-8 sm:space-y-12">
               {[
                 {
-                  year: "Jul 2024 — Now",
+                  year: "Jun 2026 – Present",
+                  role: "Founding AI Engineer",
+                  company: "CorePillar (VC-backed, stealth)",
+                  description:
+                    "Built the evaluation and observability stack for a revenue-generating AI agent evaluation platform, from trace ingestion to judge scoring and RL data export. It processes 2K+ traces a day for 8 customers. Built a library of 65+ LLM-as-a-judge evaluators and 9 deterministic metrics reaching 94% agreement with human labels, and cut evaluation cost per trace by 41% with 8-model judge panels while holding 93% agreement.",
+                  tech: ["LLM-as-a-Judge", "Observability", "RL Export"],
+                },
+                {
+                  year: "Jul 2024 – Present",
                   role: "Software Engineering Fellow",
                   company: "Santa Clara Schools Foundation",
                   description:
-                    "Rebuilt the donation and outreach site for a 6.5k-member nonprofit and shipped a financial-literacy simulation with Mission City Federal Credit Union, with indexed lookups returning history in under 20ms.",
-                  tech: ["Next.js", "Node.js", "JavaScript"],
+                    "Rebuilt the donation and outreach site behind a 6.5K-member nonprofit's $100K annual campaign, covering 30 district schools. Online donations rose 134%.",
+                  tech: ["Wix Velo", "JavaScript"],
                 },
                 {
-                  year: "Jun 2024",
-                  role: "Software & Hardware Engineering Intern",
-                  company: "Seeed Studio",
-                  description:
-                    "Built a distributed network of ESP32-S3 sensor nodes streaming structural-vibration data over MQTT to a React.js dashboard; earned 2nd place at the NextFlex-sponsored FlexFactor competition.",
-                  tech: ["ESP32", "MQTT", "React.js"],
-                },
-                {
-                  year: "Sep 2023 — Aug 2025",
-                  role: "Senior Developer",
-                  company: "Xatalyst Labs (Constellation Technologies)",
-                  description:
-                    "Built React Native screens for an investor-backed AI fitness startup, integrating MediaPipe pose-detection models with real-time form feedback; led a 3-person team on a two-sided sponsor marketplace.",
-                  tech: ["React Native", "MediaPipe", "Figma"],
-                },
-                {
-                  year: "Dec 2022 — Sep 2025",
+                  year: "Dec 2022 – Sep 2025",
                   role: "Freelance Software Engineer · Top 7%",
                   company: "Replit Bounty Hunters",
                   description:
-                    "Shipped a production RAG system for NYT-bestselling author Shane Parrish over 800+ private documents, and an automated video-generation pipeline for 12M-subscriber creator Orkun Isitmak on Google Cloud TPUs.",
+                    "Completed 18 client contracts. Shipped a production RAG system for NYT-bestselling author Shane Parrish over 800+ private documents, and a video pipeline for 12M-subscriber creator Orkun Isitmak that cut production time from 7 hours to under 1.",
                   tech: ["OpenAI", "PyTorch", "FFmpeg"],
                 },
                 {
-                  year: "Dec 2022 — Mar 2023",
-                  role: "Full-Stack AI Engineer (Contract)",
-                  company: "Gate to Ukraine",
+                  year: "Sep 2023 – Aug 2025",
+                  role: "Senior Developer",
+                  company: "Xatalyst Labs (Constellation Technologies)",
                   description:
-                    "Built a Ukrainian-to-English translation app using OpenAI Whisper for transcription and GPT-3.5 for translation, streamlining the testimonial workflow for a nonprofit supporting 4.4k+ displaced families.",
-                  tech: ["Whisper", "GPT-3.5", "Full-Stack"],
+                    "Built 12 React Native screens for an investor-backed AI fitness startup, with MediaPipe pose detection giving real-time form feedback at 60 FPS. Led a 3-person team on a two-sided sponsor marketplace.",
+                  tech: ["React Native", "MediaPipe", "Figma"],
+                },
+                {
+                  year: "Jun – Aug 2024",
+                  role: "Software & Hardware Engineering Intern",
+                  company: "Seeed Studio",
+                  description:
+                    "Built a network of 24 ESP32-S3 sensor nodes streaming structural-vibration data at 120 Hz over MQTT to a React.js dashboard, with 99.2% of samples arriving over a 2-week run. Earned 2nd place at the NextFlex-sponsored FlexFactor competition.",
+                  tech: ["ESP32", "MQTT", "React.js"],
                 },
                 {
                   year: "Aug 2022",
-                  role: "Backend Developer",
+                  role: "Backend Developer (Health Hacks Hackathon)",
                   company: "Stanford Research to the People",
                   description:
-                    "Shipped the org's first patient-matching GUI with multi-criteria filtering and cut diagnostic matching latency from 8.0s to 2.2s (3.6x) by denormalizing and caching Airtable lookups for rare-disease research.",
+                    "Shipped the org's first patient-matching GUI for rare-disease researchers and cut matching latency from 8.0 s to 2.2 s (3.6x) by denormalizing and caching Airtable lookups.",
                   tech: ["React.js", "Airtable", "Caching"],
                 },
               ].map((job, index) => (
@@ -189,7 +209,7 @@ export default function Home() {
                     </div>
                   </div>
 
-                  <div className="lg:col-span-6 space-y-3 mr-[-50px]">
+                  <div className="lg:col-span-6 space-y-3 lg:mr-[-50px]">
                     <div>
                       <h3 className="text-lg sm:text-xl font-medium">{job.role}</h3>
                       <div className="text-muted-foreground">{job.company}</div>
@@ -197,7 +217,7 @@ export default function Home() {
                     <p className="text-muted-foreground leading-relaxed max-w-lg">{job.description}</p>
                   </div>
 
-                  <div className="lg:col-span-5 flex flex-wrap gap-2 lg:justify-end mt-2 lg:mt-0">
+                  <div className="lg:col-span-5 flex flex-wrap content-start gap-2 lg:justify-end mt-2 lg:mt-0">
                     {job.tech.map((tech) => (
                       <span
                         key={tech}
@@ -214,8 +234,108 @@ export default function Home() {
         </section>
 
         <section
+          id="research"
+          ref={(el) => {
+            sectionsRef.current[2] = el
+          }}
+          className="py-20 sm:py-32 opacity-0"
+        >
+          <div className="space-y-12 sm:space-y-16">
+            <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+              <h2 className="text-3xl sm:text-4xl font-light">Research</h2>
+              <div className="text-sm text-muted-foreground font-mono">2026</div>
+            </div>
+
+            <div className="space-y-2">
+              {[
+                {
+                  title: "Monocular Badminton Speed Estimation with Air Drag and Court Geometry",
+                  role: "Second Author · with researchers from Stanford & USC",
+                  status: "arXiv:2611.00031",
+                  date: "Oct 2026",
+                  url: "https://arxiv.org/abs/2611.00031",
+                },
+                {
+                  title: "One-Step Gains, Rollout Losses: When Does Hard-Coding the Integrator Help?",
+                  role: "Second Author · with researchers from Stanford, USC & Barcelona",
+                  status: "L4DC 2027 (Under Review)",
+                  date: "Nov 2026",
+                  url: null,
+                },
+                {
+                  title: "Context Adaptation and Kinematic Decoders for Small World Models",
+                  role: "Second Author · with researchers from USC & Rice",
+                  status: "Manuscript",
+                  date: "Sep 2026",
+                  url: null,
+                },
+                {
+                  title: "A Mamba Fixed-Size Recurrent State Keeps Shaping Behavior After the Evidence Is Gone",
+                  role: "Co-Author · with researchers from Caltech, USC & Columbia",
+                  status: "Manuscript",
+                  date: "Sep 2026",
+                  url: null,
+                },
+                {
+                  title: "Unweighted Ensembles of AI-Text Detectors Underperform Their Strongest Member",
+                  role: "Co-Author · with researchers from Caltech, USC & Columbia",
+                  status: "Manuscript",
+                  date: "Aug 2026",
+                  url: null,
+                },
+                {
+                  title: "Opportunities and Risks in Real-Time AI for Cardiac Surgery",
+                  role: "Co-Author · with USC Keck & IRCCS Milan",
+                  status: "Journal of Cardiothoracic Surgery (In Preparation)",
+                  date: "Nov 2026",
+                  url: null,
+                },
+                {
+                  title: "Documenting Relevant Patient-Initiated Generative AI Use in Clinical Trials",
+                  role: "Co-Author · with clinicians & researchers from USC Keck & Barcelona",
+                  status: "Manuscript",
+                  date: "Oct 2026",
+                  url: null,
+                },
+                {
+                  title: "Early Educational Experiences in Adult and Congenital Cardiothoracic Surgery",
+                  role: "Co-Author · with clinicians from Melbourne, Udine & USC Keck",
+                  status: "Manuscript",
+                  date: "Nov 2026",
+                  url: null,
+                },
+              ].map((paper) => {
+                const RowTag = paper.url ? "a" : "div"
+                return (
+                  <RowTag
+                    key={paper.title}
+                    {...(paper.url ? { href: paper.url, target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="group grid lg:grid-cols-12 gap-2 sm:gap-6 py-5 border-b border-border/50 hover:border-border transition-colors duration-500"
+                  >
+                    <div className="lg:col-span-8 space-y-1">
+                      <h3 className="text-base sm:text-lg font-medium group-hover:text-muted-foreground transition-colors duration-300">
+                        {paper.title}
+                      </h3>
+                      <div className="text-sm text-muted-foreground">{paper.role}</div>
+                    </div>
+                    <div className="lg:col-span-4 flex flex-col lg:items-end gap-1 text-xs text-muted-foreground font-mono">
+                      <span className={paper.url ? "group-hover:text-foreground transition-colors duration-300" : ""}>
+                        {paper.status}
+                      </span>
+                      <span>{paper.date}</span>
+                    </div>
+                  </RowTag>
+                )
+              })}
+            </div>
+          </div>
+        </section>
+
+        <section
           id="projects"
-          ref={(el) => (sectionsRef.current[2] = el)}
+          ref={(el) => {
+            sectionsRef.current[3] = el
+          }}
           className="min-h-screen py-20 sm:py-32 opacity-0"
         >
           <div className="space-y-12 sm:space-y-16">
@@ -224,50 +344,50 @@ export default function Home() {
             <div className="grid gap-6 sm:gap-8 lg:grid-cols-2">
               {[
                 {
+                  title: "ScreenExtend",
+                  excerpt:
+                    "Open-source app that turns a phone or tablet browser into a wireless second monitor for Windows and macOS, with nothing to install on the phone or tablet. 150K+ lines of Rust, 1,800+ tests, 5K+ downloads and 100+ monthly active users. Ranked top 1% of high school summer engineering projects at Hack Club Stardance.",
+                  date: "Jan 2024 – Present",
+                  readTime: "Rust / WebRTC",
+                  url: "https://screenextend.app/",
+                },
+                {
+                  title: "Tetherly",
+                  excerpt:
+                    "Turns an iPhone into a Windows webcam, mic, mirrored screen and file drive over USB. A 188K-line Rust workspace that replaced 11 separate C++, C# and Rust tools, plus a 42K-line Swift companion and 1,800+ tests. Video over cable lands in 21.9 ms p50, about half of QuickTime's 41 ms.",
+                  date: "Sep 2026 – Present",
+                  readTime: "Rust / Swift / CUDA",
+                  url: null,
+                },
+                {
                   title: "Sports Analytics Research",
                   excerpt:
-                    "Fine-tuned TrackNetV3 to localize shuttles at 30 FPS through motion blur, fused with an unscented Kalman filter for 3D trajectory reconstruction; co-authoring a research paper with a UCSC PhD mentor.",
-                  date: "Jul 2025 — Present",
+                    "With a UCSC PhD mentor, fine-tuned TrackNetV3 to track badminton shuttles at 30 FPS with 93% detection accuracy through smash motion blur. An unscented Kalman filter with a drag model cut ghost detections by 54%, and court homography with drag-constrained fitting recovers 3D trajectories from one camera. Classifies 18 shot types at 86% accuracy.",
+                  date: "Jul 2025 – Present",
                   readTime: "PyTorch / OpenCV",
                   url: null,
                 },
                 {
-                  title: "Robotics Control Systems",
+                  title: "Mathify",
                   excerpt:
-                    "Implemented mecanum-drive inverse kinematics and PIDF flywheel control from scratch in Java, plus 30 FPS OpenCV AprilTag detection for autonomous alignment, contributing to a 1st-place FTC Inspire award.",
-                  date: "Apr 2025 — Present",
-                  readTime: "Java / OpenCV / PID",
+                    "Turns a math prompt into a narrated, animated video lesson. Planner, writer, codegen and validator agents emit Manim code and repair it from render errors, lifting first-pass render success from 37% to 94%. Recognized by Adobe at Los Altos Hacks VIII.",
+                  date: "Mar 2024 – Present",
+                  readTime: "Claude API / Manim",
                   url: null,
                 },
                 {
                   title: "Funding Your Futures",
                   excerpt:
-                    "Solo-built financial-literacy simulation deployed at gym-scale events for 200+ students, syncing student and admin state over Server-Sent Events with Amazon Bedrock reports. $2.5k funded.",
-                  date: "Jun 2024 — Present",
+                    "Solo-built financial-literacy simulation used at gym-scale events by 200+ high schoolers. Student and admin screens stay in sync over Server-Sent Events, and Amazon Bedrock writes each student a graded report. Funded with $2.5K from Mission City Federal Credit Union.",
+                  date: "Jun 2024 – Present",
                   readTime: "Next.js / SSE",
                   url: "https://github.com/EpicCodeWizard/FYF-v2-public",
                 },
                 {
-                  title: "ExpressMate",
+                  title: "AI-Powered DECA Training Platform",
                   excerpt:
-                    "AI calculus tutor recognized by Adobe at Los Altos Hacks VIII, orchestrating Wolfram Alpha, Claude, and Manim to generate narrated video walkthroughs on demand.",
-                  date: "Apr 2024",
-                  readTime: "Next.js / Claude API",
-                  url: null,
-                },
-                {
-                  title: "ScreenExtend",
-                  excerpt:
-                    "Founding engineer on a live startup that turns any spare phone, tablet, or laptop into a wireless secondary display, shipped and available at screenextend.app.",
-                  date: "Sep 2023 — Present",
-                  readTime: "Startup · Live",
-                  url: "https://screenextend.app/",
-                },
-                {
-                  title: "AI-Powered DECA Platform",
-                  excerpt:
-                    "Adaptive DECA training platform predicting topic weaknesses at 87% accuracy; users scored 10 points higher and secured 40% of CA finance ICDC spots.",
-                  date: "Jun 2023 — Present",
+                    "Adaptive DECA training platform predicting topic weaknesses at 87% accuracy. Platform users scored 10 percentage points higher on practice tests than the cohort before them, and students took 4 of 10 California ICDC finance qualification spots.",
+                  date: "Jun 2023 – Mar 2026",
                   readTime: "Python / Scikit-learn",
                   url: "https://github.com/EpicCodeWizard/wbetrain-v2-public",
                 },
@@ -323,15 +443,77 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="connect" ref={(el) => (sectionsRef.current[3] = el)} className="py-20 sm:py-32 opacity-0">
+        <section
+          id="awards"
+          ref={(el) => {
+            sectionsRef.current[4] = el
+          }}
+          className="py-20 sm:py-32 opacity-0"
+        >
+          <div className="space-y-12 sm:space-y-16">
+            <h2 className="text-3xl sm:text-4xl font-light">Awards</h2>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              {[
+                { title: "National Merit Finalist", detail: "Perfect 1520/1520 PSAT", year: "2026" },
+                {
+                  title: "25+ Hackathon Awards",
+                  detail: "5 top-3 finishes, including 2nd at HackMerced VII and 3rd at BayHacks; Adobe sponsor recognition",
+                  year: "2022 – 2025",
+                },
+                {
+                  title: "FIRST Tech Challenge Inspire Award",
+                  detail: "1st place at The Play Space #8, 2nd at Saratoga Qualifier",
+                  year: "2025",
+                },
+                {
+                  title: "CyberPatriots Semifinalist",
+                  detail: "Top 3% Linux score internationally",
+                  year: "2024",
+                },
+                {
+                  title: "Berkeley Math Tournament Integration Bee",
+                  detail: "Quarterfinalist, top 8 of 100+ competitors",
+                  year: "2025",
+                },
+                {
+                  title: "California State DECA Conference",
+                  detail: "9th place, Business Finance Series",
+                  year: "2026",
+                },
+              ].map((award) => (
+                <div
+                  key={award.title}
+                  className="p-4 sm:p-5 border border-border rounded-lg hover:border-muted-foreground/50 transition-colors duration-300"
+                >
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="space-y-1">
+                      <div className="text-foreground">{award.title}</div>
+                      <div className="text-sm text-muted-foreground">{award.detail}</div>
+                    </div>
+                    <div className="text-xs text-muted-foreground font-mono whitespace-nowrap">{award.year}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="connect"
+          ref={(el) => {
+            sectionsRef.current[5] = el
+          }}
+          className="py-20 sm:py-32 opacity-0"
+        >
           <div className="grid lg:grid-cols-2 gap-12 sm:gap-16">
             <div className="space-y-6 sm:space-y-8">
               <h2 className="text-3xl sm:text-4xl font-light">Let's Connect</h2>
 
               <div className="space-y-6">
                 <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed">
-                  Always interested in software engineering internships, research collaborations, and conversations
-                  about systems, ML, and building things that ship.
+                  Looking for Summer 2027 software engineering and ML internships. Also open to research
+                  collaborations.
                 </p>
 
                 <div className="space-y-4">
@@ -368,6 +550,8 @@ export default function Home() {
                   <Link
                     key={social.name}
                     href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="group p-4 border border-border rounded-lg hover:border-muted-foreground/50 transition-all duration-300 hover:shadow-sm"
                   >
                     <div className="space-y-2">
@@ -419,7 +603,11 @@ export default function Home() {
                 )}
               </button>
 
-              <button className="group p-3 rounded-lg border border-border hover:border-muted-foreground/50 transition-all duration-300">
+              <a
+                href="mailto:sarveshm@ucla.edu"
+                aria-label="Email"
+                className="group p-3 rounded-lg border border-border hover:border-muted-foreground/50 transition-all duration-300"
+              >
                 <svg
                   className="w-4 h-4 text-muted-foreground group-hover:text-foreground transition-colors duration-300"
                   fill="none"
@@ -433,7 +621,7 @@ export default function Home() {
                     d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
                   />
                 </svg>
-              </button>
+              </a>
             </div>
           </div>
         </footer>

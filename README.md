@@ -1,4 +1,4 @@
-# Sarvesh Madullapalli — Portfolio
+# Sarvesh Madullapalli - Portfolio
 
 A clean, modern personal portfolio for software engineer Sarvesh Madullapalli, built with Next.js and Tailwind CSS, featuring smooth animations and dark/light theme support.
 
