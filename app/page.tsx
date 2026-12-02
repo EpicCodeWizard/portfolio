@@ -318,7 +318,7 @@ export default function Home() {
                       </h3>
                       <div className="text-sm text-muted-foreground">{paper.role}</div>
                     </div>
-                    <div className="lg:col-span-4 flex flex-col lg:items-end gap-1 text-xs text-muted-foreground font-mono">
+                    <div className="lg:col-span-4 flex flex-col lg:items-end lg:text-right gap-1 text-xs text-muted-foreground font-mono">
                       <span className={paper.url ? "group-hover:text-foreground transition-colors duration-300" : ""}>
                         {paper.status}
                       </span>
