@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   title: "Sarvesh Madullapalli - Software Engineer",
   description:
     "Software engineer working on AI agent evaluation, low-latency Rust systems, and ML research. Studying Computer Science and Engineering and Physics at UCLA.",
+  icons: { icon: "data:," },
 }
 
 export default function RootLayout({
