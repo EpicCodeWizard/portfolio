@@ -461,7 +461,7 @@ export default function Home() {
                   year: "2022 – 2026",
                   url: "https://devpost.com/EpicCodeWizard",
                 },
-                { title: "AI Hackathon 2026 by LA Hacks", detail: "1st place, Creao AI, out of 128", year: "2026" },
+                { title: "LA Hacks AI Hackathon", detail: "1st place, Creao AI, out of 128", year: "2026" },
                 { title: "GilroyHacks", detail: "1st place out of 17", year: "2025" },
                 { title: "HackMerced VII", detail: "2nd place out of 60", year: "2025" },
                 { title: "BayHacks", detail: "3rd place out of 63", year: "2024" },
