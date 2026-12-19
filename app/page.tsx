@@ -106,7 +106,7 @@ export default function Home() {
                 <div className="space-y-2">
                   <div className="text-foreground">UCLA</div>
                   <div className="text-muted-foreground">B.S. Computer Science and Engineering & Physics</div>
-                  <div className="text-xs text-muted-foreground">Junior · Expected June 2028</div>
+                  <div className="text-xs text-muted-foreground">Junior · Expected June 2029</div>
                 </div>
               </div>
 
@@ -123,14 +123,6 @@ export default function Home() {
                   ))}
                 </div>
               </div>
-
-              <div className="space-y-4">
-                <div className="text-sm text-muted-foreground font-mono">LANGUAGES</div>
-                <div className="text-sm text-muted-foreground leading-relaxed">
-                  <span className="text-foreground">English</span> and <span className="text-foreground">Telugu</span>{" "}
-                  (native) · <span className="text-foreground">Spanish</span> (professional working)
-                </div>
-              </div>
             </div>
           </div>
         </header>
@@ -140,7 +132,7 @@ export default function Home() {
           ref={(el) => {
             sectionsRef.current[1] = el
           }}
-          className="min-h-screen py-20 sm:py-32 opacity-0"
+          className="py-12 sm:py-16 opacity-0"
         >
           <div className="space-y-12 sm:space-y-16">
             <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
@@ -148,7 +140,7 @@ export default function Home() {
               <div className="text-sm text-muted-foreground font-mono">2022 – 2026</div>
             </div>
 
-            <div className="space-y-8 sm:space-y-12">
+            <div>
               {[
                 {
                   year: "Jun 2026 – Present",
@@ -201,7 +193,7 @@ export default function Home() {
               ].map((job, index) => (
                 <div
                   key={index}
-                  className="group grid lg:grid-cols-14 gap-4 sm:gap-8 py-6 sm:py-8 border-b border-border/50 hover:border-border transition-colors duration-500"
+                  className="group grid lg:grid-cols-14 gap-4 sm:gap-8 py-8 sm:py-10 first:pt-0 last:pb-0 last:border-b-0 border-b border-border/50 hover:border-border transition-colors duration-500"
                 >
                   <div className="lg:col-span-3">
                     <div className="text-xl sm:text-2xl font-light text-muted-foreground group-hover:text-foreground transition-colors duration-500">
@@ -217,11 +209,11 @@ export default function Home() {
                     <p className="text-muted-foreground leading-relaxed max-w-lg">{job.description}</p>
                   </div>
 
-                  <div className="lg:col-span-5 flex flex-wrap content-start gap-2 lg:justify-end mt-2 lg:mt-0">
+                  <div className="lg:col-span-5 flex flex-wrap content-start gap-x-4 gap-y-2 lg:justify-end lg:pt-1.5">
                     {job.tech.map((tech) => (
                       <span
                         key={tech}
-                        className="px-2 py-1 text-xs text-muted-foreground rounded group-hover:border-muted-foreground/50 transition-colors duration-500"
+                        className="text-xs text-muted-foreground"
                       >
                         {tech}
                       </span>
@@ -238,7 +230,7 @@ export default function Home() {
           ref={(el) => {
             sectionsRef.current[2] = el
           }}
-          className="py-20 sm:py-32 opacity-0"
+          className="py-12 sm:py-16 opacity-0"
         >
           <div className="space-y-12 sm:space-y-16">
             <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
@@ -246,7 +238,7 @@ export default function Home() {
               <div className="text-sm text-muted-foreground font-mono">2026</div>
             </div>
 
-            <div className="space-y-2">
+            <div>
               {[
                 {
                   title: "Monocular Badminton Speed Estimation with Air Drag and Court Geometry",
@@ -267,6 +259,14 @@ export default function Home() {
                   role: "Second Author · with researchers from USC & Rice",
                   status: "Manuscript",
                   date: "Sep 2026",
+                  url: null,
+                },
+                {
+                  title:
+                    "Female Representation in Cardiothoracic Surgery Training: Eighteen-Year Trends in Independent and Integrated Pathways",
+                  role: "Third Author · with Stanford, USC Keck, Barcelona & King's College London",
+                  status: "JTCVS Open (Under Review)",
+                  date: "Dec 2026",
                   url: null,
                 },
                 {
@@ -293,7 +293,7 @@ export default function Home() {
                 {
                   title: "Documenting Relevant Patient-Initiated Generative AI Use in Clinical Trials",
                   role: "Co-Author · with clinicians & researchers from USC Keck & Barcelona",
-                  status: "Manuscript",
+                  status: "Frontiers in Digital Health (Under Review)",
                   date: "Oct 2026",
                   url: null,
                 },
@@ -310,7 +310,7 @@ export default function Home() {
                   <RowTag
                     key={paper.title}
                     {...(paper.url ? { href: paper.url, target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="group grid lg:grid-cols-12 gap-2 sm:gap-6 py-5 border-b border-border/50 hover:border-border transition-colors duration-500"
+                    className="group grid lg:grid-cols-12 gap-2 sm:gap-6 py-6 first:pt-0 last:pb-0 last:border-b-0 border-b border-border/50 hover:border-border transition-colors duration-500"
                   >
                     <div className="lg:col-span-8 space-y-1">
                       <h3 className="text-base sm:text-lg font-medium group-hover:text-muted-foreground transition-colors duration-300">
@@ -318,7 +318,7 @@ export default function Home() {
                       </h3>
                       <div className="text-sm text-muted-foreground">{paper.role}</div>
                     </div>
-                    <div className="lg:col-span-4 flex flex-col lg:items-end lg:text-right gap-1 text-xs text-muted-foreground font-mono">
+                    <div className="lg:col-span-4 flex flex-col lg:items-end lg:text-right gap-1 lg:pt-1.5 text-xs text-muted-foreground font-mono">
                       <span className={paper.url ? "group-hover:text-foreground transition-colors duration-300" : ""}>
                         {paper.status}
                       </span>
@@ -336,7 +336,7 @@ export default function Home() {
           ref={(el) => {
             sectionsRef.current[3] = el
           }}
-          className="min-h-screen py-20 sm:py-32 opacity-0"
+          className="py-12 sm:py-16 opacity-0"
         >
           <div className="space-y-12 sm:space-y-16">
             <h2 className="text-3xl sm:text-4xl font-light">Featured Projects</h2>
@@ -448,24 +448,25 @@ export default function Home() {
           ref={(el) => {
             sectionsRef.current[4] = el
           }}
-          className="py-20 sm:py-32 opacity-0"
+          className="py-12 sm:py-16 opacity-0"
         >
           <div className="space-y-12 sm:space-y-16">
             <h2 className="text-3xl sm:text-4xl font-light">Awards</h2>
 
             <div className="grid gap-4 sm:grid-cols-2">
               {[
-                { title: "National Merit Finalist", detail: "Perfect 1520/1520 PSAT", year: "2026" },
                 {
                   title: "25+ Hackathon Awards",
-                  detail: "5 top-3 finishes, including 2nd at HackMerced VII and 3rd at BayHacks; Adobe sponsor recognition",
-                  year: "2022 – 2025",
+                  detail: "$4K+ in winnings, Adobe sponsor recognition and an invitation to Spire Global HQ",
+                  year: "2022 – 2026",
+                  url: "https://devpost.com/EpicCodeWizard",
                 },
-                {
-                  title: "FIRST Tech Challenge Inspire Award",
-                  detail: "1st place at The Play Space #8, 2nd at Saratoga Qualifier",
-                  year: "2025",
-                },
+                { title: "AI Hackathon 2026 by LA Hacks", detail: "1st place, Creao AI, out of 128", year: "2026" },
+                { title: "GilroyHacks", detail: "1st place out of 17", year: "2025" },
+                { title: "HackMerced VII", detail: "2nd place out of 60", year: "2025" },
+                { title: "BayHacks", detail: "3rd place out of 63", year: "2024" },
+                { title: "PioneerHacks V", detail: "3rd place out of 44", year: "2024" },
+                { title: "PioneerHacks IV", detail: "2nd place out of 23", year: "2023" },
                 {
                   title: "CyberPatriots Semifinalist",
                   detail: "Top 3% Linux score internationally",
@@ -476,25 +477,31 @@ export default function Home() {
                   detail: "Quarterfinalist, top 8 of 100+ competitors",
                   year: "2025",
                 },
-                {
-                  title: "California State DECA Conference",
-                  detail: "9th place, Business Finance Series",
-                  year: "2026",
-                },
-              ].map((award) => (
-                <div
-                  key={award.title}
-                  className="p-4 sm:p-5 border border-border rounded-lg hover:border-muted-foreground/50 transition-colors duration-300"
-                >
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="space-y-1">
-                      <div className="text-foreground">{award.title}</div>
-                      <div className="text-sm text-muted-foreground">{award.detail}</div>
+              ].map((award) => {
+                const CardTag = award.url ? "a" : "div"
+                return (
+                  <CardTag
+                    key={award.title}
+                    {...(award.url ? { href: award.url, target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className={`group block p-4 sm:p-5 border border-border rounded-lg hover:border-muted-foreground/50 transition-colors duration-300 ${
+                      award.url ? "sm:col-span-2" : ""
+                    }`}
+                  >
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="space-y-1">
+                        <div className="text-foreground">{award.title}</div>
+                        <div className="text-sm text-muted-foreground">{award.detail}</div>
+                        {award.url && (
+                          <div className="pt-1 text-sm text-muted-foreground group-hover:text-foreground transition-colors duration-300">
+                            View on Devpost →
+                          </div>
+                        )}
+                      </div>
+                      <div className="text-xs text-muted-foreground font-mono whitespace-nowrap">{award.year}</div>
                     </div>
-                    <div className="text-xs text-muted-foreground font-mono whitespace-nowrap">{award.year}</div>
-                  </div>
-                </div>
-              ))}
+                  </CardTag>
+                )
+              })}
             </div>
           </div>
         </section>
@@ -504,7 +511,7 @@ export default function Home() {
           ref={(el) => {
             sectionsRef.current[5] = el
           }}
-          className="py-20 sm:py-32 opacity-0"
+          className="py-12 sm:py-16 opacity-0"
         >
           <div className="grid lg:grid-cols-2 gap-12 sm:gap-16">
             <div className="space-y-6 sm:space-y-8">
