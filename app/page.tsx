@@ -357,7 +357,7 @@ export default function Home() {
                     "Turns an iPhone into a Windows webcam, mic, mirrored screen and file drive over USB. A 188K-line Rust workspace that replaced 11 separate C++, C# and Rust tools, plus a 42K-line Swift companion and 1,800+ tests. Video over cable lands in 21.9 ms p50, about half of QuickTime's 41 ms.",
                   date: "Sep 2026 – Present",
                   readTime: "Rust / Swift / CUDA",
-                  url: null,
+                  url: "https://github.com/EpicCodeWizard/tetherly",
                 },
                 {
                   title: "Sports Analytics Research",
