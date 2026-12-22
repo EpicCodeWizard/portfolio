@@ -354,7 +354,7 @@ export default function Home() {
                 {
                   title: "Tetherly",
                   excerpt:
-                    "Open-source Microsoft Phone Link alternative for iPhone. Brings screen mirroring with remote control, notifications, calls, clipboard, files and photos to Windows, and turns the iPhone into a webcam and mic, over USB, Wi-Fi or Bluetooth. 240K+ lines of Rust, a 60K-line Swift companion app and 2,400+ tests. Video over cable lands in 21.9 ms p50, about half of QuickTime's 41 ms.",
+                    "Open-source Microsoft Phone Link alternative for iPhone. Brings screen mirroring with remote control, notifications, calls, clipboard, files and photos to Windows, and turns the iPhone into a webcam and mic, over USB, Wi-Fi or Bluetooth. 230K+ lines of Rust, a 44K-line Swift companion app and 2,300+ tests. Video over cable lands in 21.9 ms p50, about half of QuickTime's 41 ms.",
                   date: "Sep 2026 – Present",
                   readTime: "Rust / Swift / CUDA",
                   url: "https://github.com/EpicCodeWizard/tetherly",
