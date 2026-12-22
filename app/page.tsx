@@ -106,7 +106,7 @@ export default function Home() {
                 <div className="space-y-2">
                   <div className="text-foreground">UCLA</div>
                   <div className="text-muted-foreground">B.S. Computer Science and Engineering & Physics</div>
-                  <div className="text-xs text-muted-foreground">Junior · Expected June 2029</div>
+                  <div className="text-xs text-muted-foreground">Junior</div>
                 </div>
               </div>
 
