@@ -243,7 +243,7 @@ export default function Home() {
                 {
                   title: "Monocular Badminton Speed Estimation with Air Drag and Court Geometry",
                   role: "Second Author · with researchers from Stanford & USC",
-                  status: "arXiv:2611.00031",
+                  status: "CVWW 2027 (Under Review), arXiv:2611.00031",
                   date: "Oct 2026",
                   url: "https://arxiv.org/abs/2611.00031",
                 },
