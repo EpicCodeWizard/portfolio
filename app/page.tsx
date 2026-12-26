@@ -378,6 +378,14 @@ export default function Home() {
                   ],
                 },
                 {
+                  title: "convert-skill",
+                  excerpt:
+                    "Open-source AI agent skill that converts local files on Windows. Type \"/convert talk.mp4 mp3 trimmed from 0:10 to 0:25\" and it picks the right tool, runs it and reports any quality limit. It lists 2,165 conversions from 217 input formats, including video, camera RAW, Office, ebooks, CAD and fonts. Converters download from their official sources only when needed, and each one is verified and scanned before use.",
+                  date: "Dec 2026",
+                  readTime: "Python / PowerShell",
+                  url: "https://github.com/EpicCodeWizard/convert-skill",
+                },
+                {
                   title: "Sports Analytics Research",
                   excerpt:
                     "With a UCSC PhD mentor, fine-tuned TrackNetV3 to track badminton shuttles at 30 FPS with 93% detection accuracy through smash motion blur. An unscented Kalman filter with a drag model cut ghost detections by 54%, and court homography with drag-constrained fitting recovers 3D trajectories from one camera. Classifies 18 shot types at 86% accuracy.",
