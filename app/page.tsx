@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
+import desmosGraph from "./desmos-ode-to-joy.png"
 
 export default function Home() {
   const [isDark, setIsDark] = useState(true)
@@ -360,6 +361,23 @@ export default function Home() {
                   url: "https://tetherly.tools/",
                 },
                 {
+                  title: "Desmos Music Player",
+                  excerpt:
+                    "Turns a song into a Desmos graph you can hear. Paste a video link or drop in a file, and a Rust server finds the tune with signal processing alone, no trained models, then draws it as a line that Desmos plays with its own Hear Graph button. A 40 second clip took 123 s in the first Python prototype and takes 3.1 to 4.0 s in Rust on the same PC. It got 62 of 62 notes right on Ode to Joy.",
+                  date: "Dec 2026",
+                  readTime: "Rust / JavaScript / FFmpeg",
+                  url: "https://whydoesmygraph.wtf",
+                  image: {
+                    src: desmosGraph.src,
+                    alt: "Red stepped line on graph paper: part of Ode to Joy drawn by Desmos Music Player",
+                  },
+                  links: [
+                    { label: "Live site", url: "https://whydoesmygraph.wtf" },
+                    { label: "Source", url: "https://github.com/EpicCodeWizard/desmos-music-player" },
+                    { label: "Example graph", url: "https://www.desmos.com/calculator/wyt5gtmrbw" },
+                  ],
+                },
+                {
                   title: "Sports Analytics Research",
                   excerpt:
                     "With a UCSC PhD mentor, fine-tuned TrackNetV3 to track badminton shuttles at 30 FPS with 93% detection accuracy through smash motion blur. An unscented Kalman filter with a drag model cut ghost detections by 54%, and court homography with drag-constrained fitting recovers 3D trajectories from one camera. Classifies 18 shot types at 86% accuracy.",
@@ -392,6 +410,46 @@ export default function Home() {
                   url: "https://github.com/EpicCodeWizard/wbetrain-v2-public",
                 },
               ].map((post, index) => {
+                if (post.links) {
+                  return (
+                    <div
+                      key={index}
+                      className="grid lg:grid-cols-2 gap-6 sm:gap-8 items-center lg:col-span-2 p-6 sm:p-8 border border-border rounded-lg hover:border-muted-foreground/50 transition-colors duration-500"
+                    >
+                      <div className="space-y-4">
+                        <div className="flex items-center justify-between gap-4 text-xs text-muted-foreground font-mono">
+                          <span>{post.date}</span>
+                          <span className="text-right">{post.readTime}</span>
+                        </div>
+                        <h3 className="text-lg sm:text-xl font-medium">{post.title}</h3>
+                        <p className="text-muted-foreground leading-relaxed">{post.excerpt}</p>
+                        <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                          {post.links.map((link) => (
+                            <a
+                              key={link.url}
+                              href={link.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-muted-foreground underline underline-offset-4 hover:text-foreground transition-colors duration-300"
+                            >
+                              {link.label}
+                            </a>
+                          ))}
+                        </div>
+                      </div>
+                      <a href={post.url} target="_blank" rel="noopener noreferrer">
+                        <img
+                          src={post.image.src}
+                          alt={post.image.alt}
+                          width={615}
+                          height={280}
+                          loading="lazy"
+                          className="w-full h-auto rounded-md"
+                        />
+                      </a>
+                    </div>
+                  )
+                }
                 const CardTag = post.url ? "a" : "div"
                 return (
                   <CardTag
