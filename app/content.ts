@@ -149,7 +149,7 @@ export const sections: Section[] = [
         date: "Dec 2026",
         text: "Python library that connects two programs directly, peer to peer, over an encrypted link. It starts 54 connection methods at the same time, including UDP and TCP hole punching, QUIC, WebRTC, local network discovery and router port mapping, and the first one that works carries the rest of the setup. It then speed tests the working paths and moves to the fastest. If a path drops, traffic switches to the next one without losing data. Install it with `pip install punchy`.",
         tech: "Python / asyncio / QUIC / WebRTC",
-        links: [{ label: "PyPI", href: "https://pypi.org/project/punchy/" }],
+        links: [{ label: "PyPI", href: "https://pypi.org/project/punchy/" }, { label: "Source", href: "https://github.com/EpicCodeWizard/punchy" }],
       },
       {
         title: "Desmos Music Player",
