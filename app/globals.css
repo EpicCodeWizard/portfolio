@@ -74,15 +74,13 @@ section.open { margin-top: 0; }
 .content .row { display: flex; flex-wrap: wrap; gap: 4px 20px; }
 .content .row a { padding: 4px 0; }
 
-pre {
-  margin: 10px 0;
-  padding: 10px 14px;
-  overflow-x: auto;
-  background: #f0f0ec;
+code {
+  padding: 2px 6px;
+  background: #ecece7;
   border-radius: 4px;
-  font: 400 15px/1.5 ui-monospace, Consolas, Menlo, monospace;
+  font: 400 0.88em ui-monospace, Consolas, Menlo, monospace;
+  white-space: nowrap;
 }
-code { font: inherit; }
 
 .section-head {
   display: flex;
