@@ -144,6 +144,14 @@ export const sections: Section[] = [
         links: [{ label: "Live site", href: "https://gradescope-to-canvas.up.railway.app" }, { label: "Source", href: "https://github.com/EpicCodeWizard/gradescope-to-canvas" }],
       },
       {
+        title: "punchy",
+        href: "https://pypi.org/project/punchy/",
+        date: "Dec 2026",
+        text: "Python library that connects two programs directly, peer to peer, over an encrypted link. It starts 54 connection methods at the same time, including UDP and TCP hole punching, QUIC, WebRTC, local network discovery and router port mapping, and the first one that works carries the rest of the setup. It then speed tests the working paths and moves to the fastest. If a path drops, traffic switches to the next one without losing data. Install it with \"pip install punchy\".",
+        tech: "Python / asyncio / QUIC / WebRTC",
+        links: [{ label: "PyPI", href: "https://pypi.org/project/punchy/" }],
+      },
+      {
         title: "Desmos Music Player",
         href: "https://whydoesmygraph.wtf",
         date: "Dec 2026",
