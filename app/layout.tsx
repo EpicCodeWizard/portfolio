@@ -1,12 +1,20 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Albert_Sans } from "next/font/google"
+import { Roboto, Roboto_Slab } from "next/font/google"
 import "./globals.css"
 
-const albertSans = Albert_Sans({
+const roboto = Roboto({
   subsets: ["latin"],
+  weight: ["400", "600"],
   display: "swap",
-  variable: "--font-albert",
+  variable: "--font-text",
+})
+
+const robotoSlab = Roboto_Slab({
+  subsets: ["latin"],
+  weight: ["600"],
+  display: "swap",
+  variable: "--font-title",
 })
 
 export const metadata: Metadata = {
@@ -22,7 +30,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={albertSans.variable}>
+    <html lang="en" className={`${roboto.variable} ${robotoSlab.variable}`}>
       <body>{children}</body>
     </html>
   )
