@@ -4,6 +4,7 @@ export type Entry = {
   date: string
   details?: string[]
   text?: string
+  code?: string
   tech?: string
   links?: { label: string; href: string }[]
 }
@@ -147,7 +148,8 @@ export const sections: Section[] = [
         title: "punchy",
         href: "https://pypi.org/project/punchy/",
         date: "Dec 2026",
-        text: "Python library that connects two programs directly, peer to peer, over an encrypted link. It starts 54 connection methods at the same time, including UDP and TCP hole punching, QUIC, WebRTC, local network discovery and router port mapping, and the first one that works carries the rest of the setup. It then speed tests the working paths and moves to the fastest. If a path drops, traffic switches to the next one without losing data. Install it with \"pip install punchy\".",
+        text: "Python library that connects two programs directly, peer to peer, over an encrypted link. It starts 54 connection methods at the same time, including UDP and TCP hole punching, QUIC, WebRTC, local network discovery and router port mapping, and the first one that works carries the rest of the setup. It then speed tests the working paths and moves to the fastest. If a path drops, traffic switches to the next one without losing data.",
+        code: "pip install punchy",
         tech: "Python / asyncio / QUIC / WebRTC",
         links: [{ label: "PyPI", href: "https://pypi.org/project/punchy/" }],
       },

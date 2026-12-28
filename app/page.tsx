@@ -28,6 +28,7 @@ function Item({ entry }: { entry: Entry }) {
       </div>
       {entry.details?.map((line) => <p key={line} className="muted">{line}</p>)}
       {entry.text && <p>{entry.text}</p>}
+      {entry.code && <pre><code>{entry.code}</code></pre>}
       {entry.tech && <p className="muted">{entry.tech}</p>}
       {entry.links && (
         <p className="row">
