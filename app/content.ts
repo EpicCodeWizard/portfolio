@@ -139,7 +139,7 @@ export const sections: Section[] = [
         title: "GradescopeCanvas",
         href: "https://gradescope-to-canvas.up.railway.app",
         date: "Oct 2026 – Present",
-        text: "Unofficial web app that shows a student's Gradescope courses in a Canvas-style interface. Gradescope has no public API, so an async Rust server fetches its pages and reads them with a custom HTML parser. One Rust schema validates every call and generates the TypeScript client for the React frontend. The server also converts photos, stores settings in SQLite and links a phone by QR code to send in homework. It replaced a Python backend, and a test suite runs the two side by side.",
+        text: "Unofficial web app that shows a student's Gradescope courses in a Canvas-style interface. Gradescope has no public API, so an async Rust server fetches its pages and reads them with a custom HTML parser. One Rust schema validates every call and generates the TypeScript client for the React frontend. The server also converts photos, stores settings in SQLite and links a phone by QR code to send in homework. It replaced an earlier Python backend.",
         tech: "Rust / React / TypeScript / SQLite",
         links: [{ label: "Live site", href: "https://gradescope-to-canvas.up.railway.app" }, { label: "Source", href: "https://github.com/EpicCodeWizard/gradescope-to-canvas" }],
       },
