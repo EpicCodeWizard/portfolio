@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import { flushSync } from "react-dom"
 import { sections, type Entry, type SectionId } from "./content"
+import { Portrait } from "./portrait"
 
 const external = { target: "_blank", rel: "noopener noreferrer" }
 
@@ -133,6 +134,7 @@ export default function Home() {
       </noscript>
 
       <aside ref={sidebar}>
+        <Portrait />
         <h1>Sarvesh Madullapalli</h1>
         <p>Software engineer working on AI agent evaluation, low-latency Rust systems, and ML research. CS and Physics at UCLA.</p>
         <p className="muted">Bay Area, CA</p>
